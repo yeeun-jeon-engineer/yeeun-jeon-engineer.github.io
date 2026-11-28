@@ -8,11 +8,18 @@ const progress = document.getElementById('progress');
 const navToggle = document.getElementById('navToggle');
 const navLinks = document.getElementById('navLinks');
 
+/* 스크립트가 직접 만드는 짧은 문구 (스크린리더용 버튼 이름) */
+const UI = {
+  en: { openMenu: 'Open menu', closeMenu: 'Close menu', copied: 'Copied' },
+  ko: { openMenu: '메뉴 열기', closeMenu: '메뉴 닫기', copied: '복사됨' },
+};
+let lang = 'en';
+
 /* 모바일 햄버거 메뉴 */
 function setMenu(open){
   navLinks.classList.toggle('open', open);
   navToggle.setAttribute('aria-expanded', String(open));
-  navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  navToggle.setAttribute('aria-label', open ? UI[lang].closeMenu : UI[lang].openMenu);
 }
 navToggle.addEventListener('click', () => {
   setMenu(!navLinks.classList.contains('open'));
@@ -26,6 +33,48 @@ document.addEventListener('keydown', (e) => {
     navToggle.focus();
   }
 });
+
+/* ─────────────── 언어 전환 (EN ↔ KO)
+   본문 글자는 index.html 에 두 벌(data-lang="en"/"ko")로 들어 있고, 숨김은 styles.css 담당.
+   여기서는 ① <html lang> 바꾸기 ② 속성(alt, aria-label)과 탭 제목 바꾸기 ③ 선택 기억하기만 한다.
+   ※ 주소 끝에 ?lang=ko 를 붙이면 한국어로 바로 열린다 (링크 공유용) */
+const LANG_ATTRS = ['aria-label', 'alt'];
+const titleEl = document.querySelector('title');
+const titleEn = titleEl.textContent;
+
+// 현재 언어에 맞는 속성 값 — 영어 원문은 처음 바꿀 때 data-en-* 에 보관해 둔다
+function attrFor(el, attr){
+  if (lang === 'ko' && el.hasAttribute('data-ko-' + attr)) return el.getAttribute('data-ko-' + attr);
+  return el.hasAttribute('data-en-' + attr) ? el.getAttribute('data-en-' + attr) : el.getAttribute(attr);
+}
+
+function setLang(next, remember){
+  lang = next === 'ko' ? 'ko' : 'en';
+  document.documentElement.lang = lang;
+  LANG_ATTRS.forEach(attr => {
+    document.querySelectorAll('[data-ko-' + attr + ']').forEach(el => {
+      if (!el.hasAttribute('data-en-' + attr)) el.setAttribute('data-en-' + attr, el.getAttribute(attr) || '');
+      if (el.classList.contains('copied')) return;   // "복사됨" 표시 중이면 끝날 때 알아서 바뀐다
+      el.setAttribute(attr, attrFor(el, attr));
+    });
+  });
+  document.title = lang === 'ko' ? (titleEl.dataset.ko || titleEn) : titleEn;
+  setMenu(navLinks.classList.contains('open'));      // 햄버거 버튼 이름도 새 언어로
+  if (remember){
+    try { localStorage.setItem('lang', lang); } catch {}   // 사생활 보호 모드 등에선 저장 안 돼도 무방
+  }
+}
+
+document.getElementById('langToggle').addEventListener('click', () => {
+  setLang(lang === 'ko' ? 'en' : 'ko', true);
+});
+
+(function initLang(){
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch {}
+  const fromUrl = new URLSearchParams(location.search).get('lang');
+  setLang(fromUrl || saved || 'en', false);
+})();
 
 /* 상단 스크롤 진행바.
    좌측 TOC 와 상단 nav 는 둘 다 항상 노출 — 숨김/등장 처리는 여기 없다.
@@ -113,17 +162,17 @@ function copyText(text){
 }
 
 document.querySelectorAll('.copy-btn').forEach(btn => {
-  const idleLabel = btn.getAttribute('aria-label');   // 한 번만 읽어 둔다 —
-  let timer;                                         // 연타해도 "Copied" 가 원래 이름을 덮어쓰지 않도록
+  let timer;
   btn.addEventListener('click', () => {
     copyText(btn.dataset.copy).then(ok => {
       if (!ok) return;
       btn.classList.add('copied');
-      btn.setAttribute('aria-label', 'Copied');
+      btn.setAttribute('aria-label', UI[lang].copied);
       clearTimeout(timer);
       timer = setTimeout(() => {
         btn.classList.remove('copied');
-        btn.setAttribute('aria-label', idleLabel);
+        // 원래 이름은 attrFor 로 다시 계산 — 연타해도 "Copied" 가 굳지 않고, 그새 언어를 바꿔도 맞는 말로 돌아간다
+        btn.setAttribute('aria-label', attrFor(btn, 'aria-label'));
       }, 1600);
     });
   });

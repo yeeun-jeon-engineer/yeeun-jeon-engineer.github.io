@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Yeeun Jeon — AI Engineer Portfolio</title>
+<!-- data-ko = 한국어 모드일 때 브라우저 탭 제목 (script.js 가 바꿔 끼운다) -->
+<title data-ko="전예은 — AI 엔지니어 포트폴리오">Yeeun Jeon — AI Engineer Portfolio</title>
 
 <!-- ── SEO / 링크 공유 미리보기 (수정 시 아래 4곳 함께 변경) ── -->
 <meta name="description" content="Yeeun Jeon — AI Engineer building RAG pipelines and LLM agents. Experience at Samsung Electronics and Hanwha General Insurance, IEEE publication, Presidential Science Scholar." />
@@ -20,18 +21,24 @@
 <link rel="icon" type="image/png" href="images/free-icon-beluga.png" />
 <link rel="apple-touch-icon" href="images/free-icon-beluga.png" />
 
-<!-- ── 글꼴: JetBrains Mono = 본문 기본(--mono), Pretendard = 큰 제목(--sans) + 한글 대체 ── -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- ── 글꼴: 에이투지체(AtoZ) = 사이트 전체 (styles.css 맨 위 @font-face 에서 불러옴)
+         Pretendard = 에이투지체에 없는 글자(—, →, ★ 등)를 대신 그리는 대체 글꼴 ── -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" />
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
 <!-- ===============================================================
      포트폴리오 편집 가이드 (관리자용)
-     ※ 사이트에 보이는 글은 전부 영어입니다. 이 주석들만 한국어로 남겨둡니다.
+     ※ 사이트는 영어(기본) / 한국어 두 언어. 오른쪽 위 원형 국기 버튼으로 전환한다.
+     ◆ 언어별 글 수정 규칙
+       - 같은 내용을 두 번 적는다: data-lang="en" 요소 + data-lang="ko" 요소
+         예) <span data-lang="en">Experience.</span><span data-lang="ko">경력.</span>
+         → 현재 언어가 아닌 쪽은 styles.css 가 숨긴다. 한쪽만 고치면 언어별로 내용이 달라지니 주의
+       - 속성(alt, aria-label)은 data-ko-alt / data-ko-aria-label 에 한국어를 적는다 (script.js 가 교체)
+       - 새 글을 추가할 때 data-lang 을 빼먹으면 두 언어 모두에서 그대로 보인다
+       - ⚠ CONTACT 의 한 줄은 자식이 4개여야 하므로 라벨은 <span class="label"> 안쪽에 두 언어를 넣는다
      ───────────────────────────────────────────────────────────────
      ◆ 콘텐츠 수정  → 이 파일(index.html)만 편집
      ◆ 디자인/색상  → styles.css 편집 (색상은 맨 위 :root 변수)
@@ -56,35 +63,45 @@
 <!-- ※ 섹션을 추가/삭제하면 아래 두 목록의 <a> 항목도 함께 수정 -->
 <!-- ※ data-target 값 = <section id="..."> 값. script.js 가 이걸 보고 현재 섹션에 색을 칠한다 -->
 <!-- ※ 목차 글자가 길어지면 본문과 겹칠 수 있음 — styles.css 의 .toc { left: … } 주석 참고 -->
-<aside class="toc" id="toc" aria-label="Table of contents">
+<aside class="toc" id="toc" aria-label="Table of contents" data-ko-aria-label="목차">
   <ul>
-    <li><a href="#about" data-target="about">About</a></li>
-    <li><a href="#experience" data-target="experience">Experience</a></li>
-    <li><a href="#publications" data-target="publications">Publications</a></li>
-    <li><a href="#education" data-target="education">Education</a></li>
-    <li><a href="#awards" data-target="awards">Awards</a></li>
-    <li><a href="#contact" data-target="contact">Contact</a></li>
+    <li><a href="#about" data-target="about"><span data-lang="en">About</span><span data-lang="ko">소개</span></a></li>
+    <li><a href="#experience" data-target="experience"><span data-lang="en">Experience</span><span data-lang="ko">경력</span></a></li>
+    <li><a href="#publications" data-target="publications"><span data-lang="en">Publications</span><span data-lang="ko">논문</span></a></li>
+    <li><a href="#education" data-target="education"><span data-lang="en">Education</span><span data-lang="ko">학력</span></a></li>
+    <li><a href="#awards" data-target="awards"><span data-lang="en">Awards</span><span data-lang="ko">수상·자격증</span></a></li>
+    <li><a href="#contact" data-target="contact"><span data-lang="en">Contact</span><span data-lang="ko">연락처</span></a></li>
   </ul>
 </aside>
 
 <nav id="nav">
   <div class="nav-inner">
     <a class="logo" href="#top">
-      <img class="logo-mark" src="images/free-icon-beluga.png" alt="" width="512" height="512" />
-      <span>Yeeun Jeon</span>
+      <img class="logo-mark" src="images/yeeun-jeon-beluga-logo.png" alt="" width="199" height="96" />
+      <span><span data-lang="en">Yeeun Jeon</span><span data-lang="ko">전예은</span></span>
     </a>
 
-    <button class="nav-toggle" id="navToggle" type="button"
-            aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
-      <span></span><span></span><span></span>
-    </button>
+    <!-- 오른쪽 묶음: 메뉴 링크 · 언어 전환 국기 · (모바일) 햄버거 -->
+    <div class="nav-right">
+      <!-- 상단 nav 는 About / Contact 두 개만 (사용자 요청).
+           나머지 섹션 이동은 좌측 목차(.toc) 담당 — 단, 목차는 1360px 이상에서만 보인다 -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about"><span data-lang="en">About</span><span data-lang="ko">소개</span></a></li>
+        <li><a href="#contact"><span data-lang="en">Contact</span><span data-lang="ko">연락처</span></a></li>
+      </ul>
 
-    <!-- 상단 nav 는 About / Contact 두 개만 (사용자 요청).
-         나머지 섹션 이동은 좌측 목차(.toc) 담당 — 단, 목차는 1360px 이상에서만 보인다 -->
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#about">About</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+      <!-- 언어 전환 스위치 — ENG | KOR. 현재 언어 칸이 파랗게 채워진다 (styles.css .lang-opt) -->
+      <button class="lang-btn" id="langToggle" type="button"
+              aria-label="한국어로 보기 (View in Korean)" data-ko-aria-label="View in English (영어로 보기)">
+        <span class="lang-opt" data-opt="en" aria-hidden="true">ENG</span>
+        <span class="lang-opt" data-opt="ko" aria-hidden="true">KOR</span>
+      </button>
+
+      <button class="nav-toggle" id="navToggle" type="button"
+              aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </nav>
 
@@ -100,18 +117,25 @@
     <!-- 사진 + 이름/직함 (이름이 이 페이지의 대표 제목 h1 역할) -->
     <div class="about-card">
       <div class="about-img">
-        <img src="images/about.jpg" alt="Yeeun Jeon" width="1194" height="1535" fetchpriority="high" />
+        <img src="images/about.jpg" alt="Yeeun Jeon" data-ko-alt="전예은" width="1194" height="1535" fetchpriority="high" />
       </div>
-      <h1 class="about-name">Yeeun Jeon</h1>
-      <p class="about-role">AI Engineer</p>
+      <h1 class="about-name"><span data-lang="en">Yeeun Jeon</span><span data-lang="ko">전예은</span></h1>
+      <p class="about-role"><span data-lang="en">AI Engineer</span><span data-lang="ko">AI 엔지니어</span></p>
     </div>
     <div>
-      <p class="about-text">
+      <p class="about-text" data-lang="en">
         I'm an <strong>AI engineer</strong> with a Data Science background.
-        My focus is <strong>RAG</strong> and <strong>LLM Agents</strong> — and what
+        My focus is <strong>RAG</strong> and <strong>LLM</strong> — and what
         interests me most is solving problems inside real industrial domains.
         Right now I'm working my way toward being a <strong>full-stack engineer</strong> —
         so that I can own an AI product end to end, from model to interface.
+      </p>
+      <p class="about-text" data-lang="ko">
+        데이터 사이언스를 전공한 <strong>AI 엔지니어</strong>입니다.
+        <strong>RAG</strong>와 <strong>LLM</strong>을 중심으로 일하고 있으며,
+        실제 산업 도메인 안의 문제를 해결하는 데 가장 큰 흥미를 느낍니다.
+        지금은 모델부터 인터페이스까지 AI 제품 전체를 직접 책임질 수 있도록
+        <strong>풀스택 엔지니어</strong>로 성장하고 있습니다.
       </p>
 
       <!-- 기술 스택
@@ -133,7 +157,7 @@
         </div>
 
         <div class="skill-group">
-          <div class="skill-label">LANGUAGES</div>
+          <div class="skill-label"><span data-lang="en">LANGUAGES</span><span data-lang="ko">언어</span></div>
           <div class="chips">
             <span class="chip"><img class="chip-icon" src="icons/python.svg" alt="" width="16" height="16" loading="lazy" />Python</span>
             <span class="chip"><img class="chip-icon" src="icons/typescript.svg" alt="" width="16" height="16" loading="lazy" />TypeScript</span>
@@ -144,7 +168,7 @@
         <!-- 프론트·백을 한 그룹으로 둔 이유: React 하나로 FRONTEND 그룹을 따로 세우면
              칩 1개짜리 빈 칸처럼 보임. 프론트 스택이 늘면 두 그룹으로 쪼갤 것 -->
         <div class="skill-group">
-          <div class="skill-label">FRONTEND &amp; BACKEND</div>
+          <div class="skill-label"><span data-lang="en">FRONTEND &amp; BACKEND</span><span data-lang="ko">프론트엔드 &amp; 백엔드</span></div>
           <div class="chips">
             <span class="chip"><img class="chip-icon" src="icons/react.svg" alt="" width="16" height="16" loading="lazy" />React</span>
             <span class="chip"><img class="chip-icon" src="icons/nodejs.svg" alt="" width="16" height="16" loading="lazy" />Node.js</span>
@@ -153,7 +177,7 @@
         </div>
 
         <div class="skill-group">
-          <div class="skill-label">DATA &amp; INFRA</div>
+          <div class="skill-label"><span data-lang="en">DATA &amp; INFRA</span><span data-lang="ko">데이터 &amp; 인프라</span></div>
           <div class="chips">
             <span class="chip"><img class="chip-icon" src="icons/postgresql.svg" alt="" width="16" height="16" loading="lazy" />PostgreSQL</span>
             <span class="chip"><img class="chip-icon" src="icons/docker.svg" alt="" width="16" height="16" loading="lazy" />Docker</span>
@@ -188,7 +212,7 @@
      ═══════════════════════════════════════════════════════════════ -->
 <section id="experience">
   <div class="reveal">
-    <h2 class="section-title">Experience.</h2>
+    <h2 class="section-title"><span data-lang="en">Experience</span><span data-lang="ko">경력</span></h2>
   </div>
 
   <div class="timeline">
@@ -201,9 +225,9 @@
         <button class="exp-head" type="button" aria-expanded="false" aria-controls="exp-1">
           <img class="exp-logo" src="icons/samsung.svg" alt="" width="96" height="36" loading="lazy" />
           <span class="exp-head-text">
-            <span class="role">SAMSUNG ELECTRONICS · INNOVATION CENTER</span>
-            <span class="exp-name">Co-op Internship — AMR &amp; OHT Analysis</span>
-            <span class="date">Mar 2024 – Jun 2024</span>
+            <span class="role"><span data-lang="en">SAMSUNG ELECTRONICS · INNOVATION CENTER</span><span data-lang="ko">삼성전자 · 이노베이션센터</span></span>
+            <span class="exp-name"><span data-lang="en">Co-op Internship — AMR &amp; OHT Analysis</span><span data-lang="ko">현장실습 인턴 — AMR &amp; OHT 분석</span></span>
+            <span class="date"><span data-lang="en">Mar 2024 – Jun 2024</span><span data-lang="ko">2024.03 – 2024.06</span></span>
           </span>
           <span class="exp-chevron" aria-hidden="true"></span>
         </button>
@@ -212,14 +236,18 @@
         <div class="exp-body">
           <div class="exp-grid">
             <div class="exp-img">
-              <img src="images/samsung_amr.JPG" alt="Samsung AMR" width="1200" height="1600" loading="lazy" />
+              <img src="images/samsung_amr.JPG" alt="Samsung AMR" data-ko-alt="삼성전자 AMR" width="1200" height="1600" loading="lazy" />
             </div>
             <div class="exp-detail">
-              <ul>
+              <ul data-lang="en">
                 <li>Proposed an algorithm for computing optimal standby positions for AMRs (Autonomous Mobile Robots), reducing unloading transport time and total transfer time</li>
                 <li>Analyzed OHT (Overhead Hoist Transport) data and predicted section traversal time — a Temporal Fusion Transformer beat the baseline on MAE</li>
               </ul>
-              <div class="highlight">★ Ranked 1st of 8 interns in overall evaluation — selected as Top Intern</div>
+              <ul data-lang="ko">
+                <li>AMR(자율주행 이동 로봇)의 최적 대기 위치를 계산하는 알고리즘을 제안해 하역 운반 시간과 총 반송 시간을 단축</li>
+                <li>OHT(천장 반송 장치) 데이터를 분석하고 구간 통과 시간을 예측 — Temporal Fusion Transformer 가 MAE 기준으로 베이스라인을 능가</li>
+              </ul>
+              <div class="highlight"><span data-lang="en">★ Ranked 1st of 8 interns in overall evaluation — selected as Top Intern</span><span data-lang="ko">★ 인턴 8명 중 종합 평가 1위 — 최우수 인턴 선정</span></div>
             </div>
           </div>
         </div>
@@ -232,9 +260,9 @@
         <button class="exp-head" type="button" aria-expanded="false" aria-controls="exp-2">
           <img class="exp-logo" src="icons/hanwha.svg" alt="" width="96" height="36" loading="lazy" />
           <span class="exp-head-text">
-            <span class="role">HANWHA GENERAL INSURANCE · DIGITAL AI CENTER</span>
-            <span class="exp-name">Intern — RAG Chatbot Development</span>
-            <span class="date">Jan 2025 – Feb 2025</span>
+            <span class="role"><span data-lang="en">HANWHA GENERAL INSURANCE · DIGITAL AI CENTER</span><span data-lang="ko">한화손해보험 · 디지털AI센터</span></span>
+            <span class="exp-name"><span data-lang="en">Intern — RAG Chatbot Development</span><span data-lang="ko">인턴 — RAG 챗봇 개발</span></span>
+            <span class="date"><span data-lang="en">Jan 2025 – Feb 2025</span><span data-lang="ko">2025.01 – 2025.02</span></span>
           </span>
           <span class="exp-chevron" aria-hidden="true"></span>
         </button>
@@ -243,22 +271,27 @@
         <div class="exp-body">
           <div class="exp-grid">
             <div class="exp-detail">
-              <ul>
+              <ul data-lang="en">
                 <li>Built a RAG-based chatbot for insurance planners</li>
                 <li>Implemented the whole pipeline end to end: document parsing → chunking → retrieval → LLM generation → RAG evaluation</li>
                 <li>Tuned it for the auto-insurance document domain with query transformation, ensemble retrieval, and prompt engineering</li>
+              </ul>
+              <ul data-lang="ko">
+                <li>보험 설계사를 위한 RAG 기반 챗봇 구축</li>
+                <li>문서 파싱 → 청킹 → 검색 → LLM 생성 → RAG 평가까지 전체 파이프라인을 직접 구현</li>
+                <li>쿼리 변환, 앙상블 검색, 프롬프트 엔지니어링으로 자동차보험 문서 도메인에 맞게 최적화</li>
               </ul>
               <!-- 정확도 막대 (옵션) — data-pct에 퍼센트 숫자만 적기.
                    접힌 채로는 애니메이션이 안 보이므로 script.js 가 펼칠 때 채운다 -->
               <div class="acc-bar">
                 <div class="acc-row"><span>Naïve RAG</span><span>62.3%</span></div>
                 <div class="acc-track"><div class="acc-fill" data-pct="62.3"></div></div>
-                <div class="acc-row"><span>Final Architecture</span><span>96.6%</span></div>
+                <div class="acc-row"><span><span data-lang="en">Final Architecture</span><span data-lang="ko">최종 아키텍처</span></span><span>96.6%</span></div>
                 <div class="acc-track"><div class="acc-fill" data-pct="96.6"></div></div>
               </div>
             </div>
             <div class="exp-img">
-              <img src="images/Hanwha_insurance_rag.jpeg" alt="Hanwha RAG" width="1200" height="1600" loading="lazy" />
+              <img src="images/Hanwha_insurance_rag.jpeg" alt="Hanwha RAG" data-ko-alt="한화손해보험 RAG 챗봇" width="1200" height="1600" loading="lazy" />
             </div>
           </div>
         </div>
@@ -271,9 +304,9 @@
         <button class="exp-head" type="button" aria-expanded="false" aria-controls="exp-3">
           <img class="exp-logo" src="icons/samsung.svg" alt="" width="96" height="36" loading="lazy" />
           <span class="exp-head-text">
-            <span class="role">SAMSUNG ELECTRONICS · AI CENTER</span>
-            <span class="exp-name">Co-op Internship — Query Rewrite Module</span>
-            <span class="date">Mar 2025 – May 2025</span>
+            <span class="role"><span data-lang="en">SAMSUNG ELECTRONICS · AI CENTER</span><span data-lang="ko">삼성전자 · AI센터</span></span>
+            <span class="exp-name"><span data-lang="en">Co-op Internship — Query Rewrite Module</span><span data-lang="ko">현장실습 인턴 — Query Rewrite 모듈</span></span>
+            <span class="date"><span data-lang="en">Mar 2025 – May 2025</span><span data-lang="ko">2025.03 – 2025.05</span></span>
           </span>
           <span class="exp-chevron" aria-hidden="true"></span>
         </button>
@@ -282,10 +315,17 @@
         <div class="exp-body">
           <div class="exp-grid">
             <div class="exp-img">
-              <img src="images/query_rewrite.JPG" alt="Samsung Query Rewrite" width="1600" height="1200" loading="lazy" />
+              <img src="images/query_rewrite.JPG" alt="Samsung Query Rewrite" data-ko-alt="삼성전자 Query Rewrite" width="1600" height="1200" loading="lazy" />
             </div>
             <div class="exp-detail">
-              <ul>
+              <ul data-lang="ko">
+                <li>DS Assistant 내 Query Rewrite 모듈 구현 — 이전 대화와 최신 질문으로부터 두 종류의 쿼리를 동시에 생성</li>
+                <li>Retrieval Query(키워드 중심) + Generation Query(자연스러운 문장 형태)</li>
+                <li>쿼리 → 문서 리랭킹 → Generation Query 기반 답변 생성으로 이어지는 파이프라인 구축</li>
+                <li>TTFT(Time to First Token)가 짧은 LLM 을 사용해 체감 응답 속도를 최적화</li>
+                <li>실제 사용자 데이터로 평가셋을 구축하고, 검색·리랭킹 문서 수에 따른 Recall 과 nDCG 를 측정</li>
+              </ul>
+              <ul data-lang="en">
                 <li>Implemented the Query Rewrite module inside DS Assistant — generates two query types at once from the prior conversation and the latest question</li>
                 <li>Retrieval Query (keyword-oriented) + Generation Query (natural sentence form)</li>
                 <li>Built the pipeline: query → document reranking → answer generation driven by the Generation Query</li>
@@ -304,9 +344,9 @@
         <button class="exp-head" type="button" aria-expanded="false" aria-controls="exp-4">
           <img class="exp-logo" src="icons/hanwha.svg" alt="" width="96" height="36" loading="lazy" />
           <span class="exp-head-text">
-            <span class="role">HANWHA GENERAL INSURANCE · AI RESEARCH CENTER</span>
-            <span class="exp-name">AI Engineer — Internal Report Writing Agent</span>
-            <span class="date">Jun 2025 – Present</span>
+            <span class="role"><span data-lang="en">HANWHA GENERAL INSURANCE · AI RESEARCH CENTER</span><span data-lang="ko">한화손해보험 · AI연구센터</span></span>
+            <span class="exp-name"><span data-lang="en">AI Engineer — Internal Report Writing Agent</span><span data-lang="ko">AI 엔지니어 — 사내 보고서 작성 에이전트</span></span>
+            <span class="date"><span data-lang="en">Jun 2025 – Present</span><span data-lang="ko">2025.06 – 현재</span></span>
           </span>
           <span class="exp-chevron" aria-hidden="true"></span>
         </button>
@@ -315,15 +355,20 @@
         <div class="exp-body">
           <div class="exp-grid">
             <div class="exp-detail">
-              <ul>
+              <ul data-lang="en">
                 <li>Retrieves recent articles on AI initiatives across other financial firms</li>
                 <li>LLM-based summarization and insight extraction from an insurer's point of view</li>
                 <li>Formats everything into the internal report template — built as an end-to-end pipeline</li>
               </ul>
-              <div class="highlight">Related code → <a href="https://github.com/esthyj/ai-weekly-report" target="_blank" rel="noopener">github.com/esthyj/ai-weekly-report</a></div>
+              <ul data-lang="ko">
+                <li>타 금융사의 AI 도입 사례에 관한 최신 기사를 검색·수집</li>
+                <li>LLM 기반으로 보험사 관점의 요약과 인사이트 도출</li>
+                <li>결과를 사내 보고서 양식에 맞춰 정리 — 엔드투엔드 파이프라인으로 구축</li>
+              </ul>
+              <div class="highlight"><span data-lang="en">Related code</span><span data-lang="ko">관련 코드</span> → <a href="https://github.com/esthyj/ai-weekly-report" target="_blank" rel="noopener">github.com/esthyj/ai-weekly-report</a></div>
             </div>
             <div class="exp-img">
-              <img src="images/hanwha_insurance_report.jpeg" alt="Hanwha Insurance Report Agent" width="1200" height="1600" loading="lazy" />
+              <img src="images/hanwha_insurance_report.jpeg" alt="Hanwha Insurance Report Agent" data-ko-alt="한화손해보험 보고서 작성 에이전트" width="1200" height="1600" loading="lazy" />
             </div>
           </div>
         </div>
@@ -340,13 +385,22 @@
      ═══════════════════════════════════════════════════════════════ -->
 <section id="publications">
   <div class="reveal">
-    <h2 class="section-title">Publications.</h2>
+    <h2 class="section-title"><span data-lang="en">Publications</span><span data-lang="ko">논문</span></h2>
   </div>
   <div class="pub-card reveal">
     <div class="meta">IEEE · 2024</div>
     <h3>Digital Health Sensor Data in Autism: Developing Few-Shot Learning Approaches for Traditional Machine Learning Classifiers</h3>
     <a class="pub-link" href="https://ieeexplore.ieee.org/abstract/document/10780502/" target="_blank" rel="noopener">ieeexplore.ieee.org/document/10780502 →</a>
-    <p>
+    <!-- 논문 제목(h3)은 원문이 영어이므로 두 언어 공통 -->
+    <p data-lang="ko">
+      <strong>SMOTE_FSL</strong> — Random Forest, SVM 같은 전통적인 머신러닝 모델이
+      아주 작은 데이터셋에서도 효과적으로 학습할 수 있게 해 주는 데이터 증강 알고리즘입니다.
+      기존 SMOTE 는 소수 클래스 분포의 <em>안쪽</em>에서만 샘플을 합성하지만, 임상 데이터처럼
+      표본이 작으면 수집된 데이터가 질병의 전체 특성을 대표하기 어렵습니다.
+      SMOTE_FSL 은 <em>padding</em> 파라미터에 <strong>Statistical Inversion</strong>을 적용해,
+      원본 데이터의 범위를 <em>벗어난</em> 합성 샘플도 의도적으로 생성할 수 있게 합니다.
+    </p>
+    <p data-lang="en">
       <strong>SMOTE_FSL</strong> — a data augmentation algorithm that lets traditional ML models such as
       Random Forest and SVM train effectively even on very small datasets.
       Standard SMOTE only synthesizes samples <em>inside</em> the minority class distribution, but when the
@@ -367,7 +421,7 @@
      ═══════════════════════════════════════════════════════════════ -->
 <section id="education">
   <div class="reveal">
-    <h2 class="section-title">Education.</h2>
+    <h2 class="section-title"><span data-lang="en">Education</span><span data-lang="ko">학력</span></h2>
   </div>
   <div class="edu-card reveal">
     <div>
@@ -379,15 +433,16 @@
       <div class="edu-head">
         <img class="edu-logo" src="icons/hanyang-emblem.png" alt="" width="58" height="58" loading="lazy" />
         <div>
-          <h3>Hanyang University</h3>
+          <h3><span data-lang="en">Hanyang University</span><span data-lang="ko">한양대학교</span></h3>
           <div class="meta">
-            <span>B.S. in Data Science · Mar 2021 – Aug 2025</span>
+            <span data-lang="en">B.S. in Data Science · Mar 2021 – Aug 2025</span>
+            <span data-lang="ko">데이터사이언스학부 학사 · 2021.03 – 2025.08</span>
             <!-- aria-hidden = 스크린리더가 "트로피"를 먼저 읽지 않도록 (장식용) -->
-            <span class="badge-honor"><span class="badge-emoji" aria-hidden="true">🏆</span>SUMMA CUM LAUDE</span>
+            <span class="badge-honor"><span class="badge-emoji" aria-hidden="true">🏆</span><span data-lang="en">SUMMA CUM LAUDE</span><span data-lang="ko">최우등 졸업</span></span>
           </div>
         </div>
       </div>
-      <div class="chips">
+      <div class="chips" data-lang="en">
         <span class="chip">Probability &amp; Statistics</span>
         <span class="chip">Data Structures</span>
         <span class="chip">Machine Learning I · II</span>
@@ -398,9 +453,21 @@
         <span class="chip">Data Science</span>
         <span class="chip">Computer Vision</span>
       </div>
+      <!-- 과목을 추가/삭제하면 위(영어) 목록도 같이 맞출 것 -->
+      <div class="chips" data-lang="ko">
+        <span class="chip">확률 및 통계</span>
+        <span class="chip">자료구조</span>
+        <span class="chip">기계학습 I · II</span>
+        <span class="chip">알고리즘 및 문제해결</span>
+        <span class="chip">지능로봇</span>
+        <span class="chip">인간-컴퓨터 상호작용</span>
+        <span class="chip">인공지능</span>
+        <span class="chip">데이터사이언스</span>
+        <span class="chip">컴퓨터비전</span>
+      </div>
     </div>
     <div class="edu-img">
-      <img src="images/university_data_science.JPG" alt="Hanyang Data Science" width="900" height="1600" loading="lazy" />
+      <img src="images/university_data_science.JPG" alt="Hanyang Data Science" data-ko-alt="한양대학교 데이터사이언스" width="900" height="1600" loading="lazy" />
     </div>
   </div>
 </section>
@@ -415,7 +482,7 @@
      ═══════════════════════════════════════════════════════════════ -->
 <section id="awards">
   <div class="reveal">
-    <h2 class="section-title">Awards &amp; Certifications.</h2>
+    <h2 class="section-title"><span data-lang="en">Awards &amp; Certifications</span><span data-lang="ko">수상 &amp; 자격증</span></h2>
   </div>
   <!-- 배치: 왼쪽 칼럼에 수상(위) + 자격증(아래), 오른쪽에 사진 한 장.
        사진은 왼쪽 칼럼 전체 높이에 맞춰 늘어난다 (.award-photo 의 height:100%) -->
@@ -423,28 +490,32 @@
     <div class="award-col">
       <!-- 왼쪽 위: 수상 -->
       <div class="award-card">
-        <div class="label">AWARD</div>
-        <h3>Presidential Science Scholar</h3>
-        <div class="date">Korea Student Aid Foundation · Feb 2024</div>
+        <div class="label"><span data-lang="en">AWARD</span><span data-lang="ko">수상</span></div>
+        <h3><span data-lang="en">Presidential Science Scholar</span><span data-lang="ko">대통령과학장학생</span></h3>
+        <div class="date"><span data-lang="en">Korea Student Aid Foundation · Feb 2024</span><span data-lang="ko">한국장학재단 · 2024.02</span></div>
       </div>
-      <!-- 왼쪽 아래: 자격증 -->
+      <!-- 왼쪽 아래: 자격증 (칸 안에 두 언어를 함께 적는다 — <td> 자체를 복제하면 표가 깨짐) -->
       <div class="cert-card">
-        <div class="label">CERTIFICATIONS</div>
+        <div class="label"><span data-lang="en">CERTIFICATIONS</span><span data-lang="ko">자격증</span></div>
         <table class="cert-table">
           <thead>
-            <tr><th>Certification</th><th>Level</th><th>Valid</th></tr>
+            <tr>
+              <th><span data-lang="en">Certification</span><span data-lang="ko">자격증명</span></th>
+              <th><span data-lang="en">Level</span><span data-lang="ko">등급</span></th>
+              <th><span data-lang="en">Valid</span><span data-lang="ko">유효기간</span></th>
+            </tr>
           </thead>
           <tbody>
-            <tr><td>SQLD</td><td>Passed</td><td>Jun 2024 –</td></tr>
-            <tr><td>AdSP</td><td>Passed</td><td>Sep 2024 –</td></tr>
-            <tr><td>OPIc</td><td>Intermediate High</td><td>Feb 2026 – Feb 2028</td></tr>
+            <tr><td>SQLD</td><td><span data-lang="en">Passed</span><span data-lang="ko">합격</span></td><td><span data-lang="en">Jun 2024 –</span><span data-lang="ko">2024.06 –</span></td></tr>
+            <tr><td>AdSP</td><td><span data-lang="en">Passed</span><span data-lang="ko">합격</span></td><td><span data-lang="en">Sep 2024 –</span><span data-lang="ko">2024.09 –</span></td></tr>
+            <tr><td>OPIc</td><td>Intermediate High</td><td><span data-lang="en">Feb 2026 – Feb 2028</span><span data-lang="ko">2026.02 – 2028.02</span></td></tr>
           </tbody>
         </table>
       </div>
     </div>
     <!-- 오른쪽: 수상 사진 -->
     <div class="award-photo">
-      <img src="images/president_award.jpeg" alt="Presidential Science Scholarship award ceremony" width="1200" height="1600" loading="lazy" />
+      <img src="images/president_award.jpeg" alt="Presidential Science Scholarship award ceremony" data-ko-alt="대통령과학장학금 수여식" width="1200" height="1600" loading="lazy" />
     </div>
   </div>
 </section>
@@ -465,16 +536,20 @@
      ═══════════════════════════════════════════════════════════════ -->
 <section id="contact" class="contact">
   <div class="reveal">
-    <h2>Let's <span class="accent">Connect!</span></h2>
-    <p>Always open to new collaborations and conversations.</p>
+    <h2>
+      <span data-lang="en">Let's <span class="accent">Connect!</span></span>
+      <span data-lang="ko">함께 <span class="accent">이야기해요!</span></span>
+    </h2>
+    <p data-lang="en">Always open to new collaborations and conversations.</p>
+    <p data-lang="ko">새로운 협업과 대화는 언제나 환영합니다.</p>
 
     <div class="contact-list">
 
       <div class="contact-row">
         <svg class="contact-icon i-mail" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 4-8 5-8-5V6l8 5 8-5z"/></svg>
-        <span class="label">EMAIL</span>
+        <span class="label"><span data-lang="en">EMAIL</span><span data-lang="ko">이메일</span></span>
         <span class="value">esthyj@naver.com</span>
-        <button class="copy-btn" type="button" data-copy="esthyj@naver.com" aria-label="Copy email address">
+        <button class="copy-btn" type="button" data-copy="esthyj@naver.com" aria-label="Copy email address" data-ko-aria-label="이메일 주소 복사">
           <svg class="ic-copy" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           <svg class="ic-check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
         </button>
@@ -482,9 +557,9 @@
 
       <div class="contact-row">
         <svg class="contact-icon i-phone" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02z"/></svg>
-        <span class="label">PHONE</span>
+        <span class="label"><span data-lang="en">PHONE</span><span data-lang="ko">전화</span></span>
         <span class="value">+82 10-2468-7535</span>
-        <button class="copy-btn" type="button" data-copy="+82 10-2468-7535" aria-label="Copy phone number">
+        <button class="copy-btn" type="button" data-copy="+82 10-2468-7535" aria-label="Copy phone number" data-ko-aria-label="전화번호 복사">
           <svg class="ic-copy" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           <svg class="ic-check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
         </button>
@@ -501,7 +576,7 @@
         <svg class="contact-icon i-linkedin" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.454C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
         <span class="label">LINKEDIN</span>
         <span class="value">yeeun-jeon-belu</span>
-        <button class="copy-btn" type="button" data-copy="https://www.linkedin.com/in/yeeun-jeon-belu/" aria-label="Copy LinkedIn profile URL">
+        <button class="copy-btn" type="button" data-copy="https://www.linkedin.com/in/yeeun-jeon-belu/" aria-label="Copy LinkedIn profile URL" data-ko-aria-label="LinkedIn 프로필 주소 복사">
           <svg class="ic-copy" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           <svg class="ic-check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
         </button>
@@ -512,7 +587,7 @@
 </section>
 
 <footer>
-  © 2026 Yeeun Jeon
+  © 2026 <span data-lang="en">Yeeun Jeon</span><span data-lang="ko">전예은</span>
 </footer>
 
 
