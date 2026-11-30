@@ -402,6 +402,14 @@ section{padding:110px 24px;max-width:1100px;margin:0 auto}
   background:var(--accent);margin-top:9px;flex-shrink:0;
 }
 .exp-detail li:last-child{border-bottom:none}
+/* 한 경력 안에서 과제를 나눌 때: 소제목(.exp-task) → ul → 용어 설명(.exp-note) */
+/* 로고 벨루가의 몸 색(#C3DCFA)을 한 단계 진하게 한 하늘색 */
+.exp-task{color:#94C6FA;font-size:14.5px;font-weight:600;line-height:1.6}
+.exp-task + ul li{border-bottom:none}   /* 소제목 아래 목록은 항목 사이 구분선 없음 */
+.exp-note + .exp-task{margin-top:20px}
+.exp-detail ul + .exp-task{margin-top:13px}   /* li 아래 여백 7px 과 합쳐 위와 같은 20px */
+/* 왼쪽 여백 17px = li 의 점(5px) + gap(12px) → 설명이 본문 글자와 같은 선에서 시작 */
+.exp-note{padding-left:17px;color:#FFFACD;font-size:11px;line-height:1.7}   /* 연한 노란색 — 용어 설명 전용 */
 .highlight{
   margin-top:18px;padding:13px 16px;
   background:rgba(88,166,255,.07);
@@ -409,6 +417,9 @@ section{padding:110px 24px;max-width:1100px;margin:0 auto}
   /* JetBrains Mono 는 400·500·700 만 불러오므로 600 대신 500 을 쓴다 */
   font-size:12.5px;line-height:1.7;color:var(--text);font-weight:400;
 }
+/* 과제 중간에 들어가는 배너 (경력 #4 의 참고 링크): 위 본문과 같은 선에서 시작, 다음 과제와는 20px */
+.exp-task + ul + .highlight{margin:6px 0 0 17px}
+.highlight + .exp-task{margin-top:20px}
 .highlight a{font-family:var(--mono);font-size:13px;text-decoration:none}
 .highlight a:hover{text-decoration:underline}
 
