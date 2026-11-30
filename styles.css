@@ -8,9 +8,14 @@
   --bg-term:#0E141B;     /* 터미널 본문 */
   --line:rgba(230,237,243,.10);
   --text:#E6EDF3;        /* 본문 */
+  --text-2:#B6C2CF;      /* 설명 문장 — 경력 목록 · 논문 요약 · 타임라인 담당 업무 */
   --muted:#8B949E;       /* 보조 텍스트 */
   --accent:#58A6FF;      /* 주 강조 (링크 · 하이라이트) */
   --accent-2:#56D4FF;    /* 보조 강조 — 하늘색 (프롬프트 · 진행 중 상태) */
+  --task:#94C6FA;        /* 경력 과제 소제목(.exp-task) · 이수 과목 영역 이름 · 자격증 표 머리줄 · 타임라인 현재 항목 — 로고 벨루가의 몸 색(#C3DCFA)을 한 단계 진하게 한 하늘색 */
+  --note:#FFFACD;        /* 연한 노란색 — 경력·논문 용어 설명(.exp-note) · 학점(.badge-gpa) */
+  --course-text:#E2E5EA;     /* 과목명 */
+  --course-sep:#4B5160;      /* 과목 사이 "/" */
   --radius:12px;
   --shadow:0 12px 40px rgba(0,0,0,.45);
   /* 사이트 전체 글꼴 = 에이투지체(AtoZ) — 사용자 요청으로 본문·제목 모두 이 서체.
@@ -54,6 +59,20 @@ body{
 .award-card h3,
 .contact h2{font-family:var(--sans)}
 
+/* ─────────────────────────────── 섹션 공통 글자 규칙 — 크기는 여기서만 바꾼다
+   카드 제목: 경력 · 논문 · 학력 · 수상 (860px 이하에서는 맨 아래 반응형 규칙이 19px 로 줄임) */
+.exp-name, .pub-card h3, .edu-card h3, .award-card h3{
+  font-size:22px;font-weight:600;letter-spacing:.3px;line-height:1.35;
+  color:var(--text);
+}
+/* 날짜 · 기관 같은 보조 정보 */
+.career-date, .exp .date, .pub-card .meta, .edu-card .meta, .award-card .date{
+  font-family:var(--mono);
+  font-size:13px;font-weight:400;color:var(--muted);
+}
+/* 줄이 넘어갈 때 날짜 · 괄호 안이 둘로 쪼개지지 않게 */
+.nowrap{white-space:nowrap}
+
 /* ─────────────────────────────── 언어 전환 (EN / KO)
    index.html 은 같은 내용을 data-lang="en" / data-lang="ko" 두 벌로 갖고 있고,
    <html lang> 값(script.js 가 바꿈)과 맞지 않는 쪽을 여기서 숨긴다.
@@ -93,7 +112,7 @@ nav{
 }
 .nav-inner{
   max-width:1100px;margin:0 auto;
-  padding:14px 32px;
+  padding:14px 24px;   /* 좌우 값은 section 의 좌우 여백과 같게 — 로고와 본문의 시작선이 맞는다 */
   display:flex;justify-content:space-between;align-items:center;
 }
 .logo{
@@ -176,17 +195,15 @@ html[lang="ko"] .lang-opt[data-opt="ko"]{
 }
 
 /* ─────────────────────────────── 좌측 목차(TOC)
-   화면 왼쪽 세로 중앙에 글씨만 고정. 배경·테두리·점 표식은 의도적으로 전부 없앴고,
-   지금 보고 있는 섹션만 --accent 색으로 칠해서 구분한다.
-   ※ 첫 화면(About)부터 바로 보인다 — 예전엔 40%쯤 스크롤해야 나타났지만
-     사용자 요청으로 스크롤 조건을 없애고, 대신 로드 시 한 번만 부드럽게 나타나게 했다.
-   ※ left 계산식과 맨 아래 숨김 breakpoint 는 한 쌍이다.
-     본문 폭(1100px)이나 글자 크기를 바꾸면 둘 다 다시 계산할 것 —
-     배경이 없어서 본문에 조금만 닿아도 글자끼리 겹쳐 보인다. */
+   화면 왼쪽 세로 중앙에 글씨만 세로로 반듯하게 고정 (배경·테두리·점 표식은 의도적으로 없음).
+   첫 화면부터 바로 보이고, 현재 섹션만 제자리에서 커지며 파랗게 바뀐다.
+   (둥글게 배치하는 방식은 사용자 요청으로 뺐다 — 다시 넣지 말 것)
+   ※ left, 현재 섹션 배율(scale), 숨김 breakpoint 는 한 묶음이다. 하나를 바꾸면
+     가장 긴 "Publications" 가 커졌을 때 본문에 닿지 않는지 확인할 것 */
 .toc{
   position:fixed;
   top:50%;transform:translateY(-50%);   /* 세로 중앙 */
-  left:max(24px, calc(50% - 710px));    /* 550(본문 절반) + 약 120(목록 폭) + 여백 40 */
+  left:max(24px, calc(50% - 710px));
   z-index:90;
   animation:tocIn .6s ease both;
 }
@@ -196,19 +213,20 @@ html[lang="ko"] .lang-opt[data-opt="ko"]{
   from{opacity:0;transform:translate(-10px,-50%)}
   to  {opacity:1;transform:translate(0,-50%)}
 }
-.toc ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.toc ul{list-style:none;display:flex;flex-direction:column;gap:14px}
 .toc li a{
   display:block;
   text-decoration:none;color:var(--muted);
   font-family:var(--mono);
-  font-size:12px;font-weight:400;letter-spacing:.2px;
+  font-size:12px;font-weight:400;letter-spacing:.2px;line-height:20px;
   white-space:nowrap;
-  transition:color .25s ease;
+  transform-origin:left center;
+  transition:color .25s ease, transform .5s ease;
 }
 .toc li a:hover{color:var(--text)}
-/* 현재 섹션 — 색으로 구분. 고정폭 글꼴이라 굵어져도 글자 너비가 밀리지 않는다 */
-.toc li a.active{color:var(--accent);font-weight:600}
-/* 본문 옆에 글자가 들어갈 자리가 없어지는 폭부터는 숨김 (상단 nav가 대신함) */
+/* 현재 섹션 — font-size 대신 scale 로 키워서 부드럽게 커진다 */
+.toc li a.active{color:var(--accent);font-weight:600;transform:scale(1.4)}
+/* 본문 옆에 글자가 들어갈 자리가 없어지는 폭부터는 숨김 */
 @media (max-width: 1360px){
   .toc{display:none}
 }
@@ -228,7 +246,7 @@ section{padding:110px 24px;max-width:1100px;margin:0 auto}
 .reveal{opacity:0;transform:translateY(32px);transition:opacity .8s ease, transform .8s ease}
 .reveal.in{opacity:1;transform:translateY(0)}
 
-/* 공용 칩 (Skills · Education 과목)
+/* 칩 (Skills)
    ※ 칩은 클릭되지 않는 <span> 이므로 hover 효과를 일부러 두지 않는다.
      테두리·배경은 칩의 기본 모양이고, 마우스를 올려도 아무 변화가 없어야 한다. */
 .chips{display:flex;flex-wrap:wrap;gap:7px}
@@ -238,7 +256,7 @@ section{padding:110px 24px;max-width:1100px;margin:0 auto}
   color:var(--text);
   padding:6px 11px;
   background:rgba(230,237,243,.04);
-  border:1px solid var(--line);border-radius:7px;
+  border:1px solid var(--line);border-radius:8px;
 }
 /* 칩 안의 기술 로고 (icons/*.svg) — 크기는 여기서만 조절 */
 .chip-icon{
@@ -272,8 +290,8 @@ section{padding:110px 24px;max-width:1100px;margin:0 auto}
 }
 .about-role{
   font-family:var(--mono);
-  font-size:13px;font-weight:400;letter-spacing:1.5px;
-  color:var(--accent);margin-top:9px;
+  font-size:13px;font-weight:400;letter-spacing:1px;
+  color:var(--accent);margin-top:8px;
 }
 /* 소개 문단 — 본문과 같은 고정폭이지만 도입부라 한 단계 크게 */
 .about-text{
@@ -287,15 +305,97 @@ section{padding:110px 24px;max-width:1100px;margin:0 auto}
 .skills-grid{display:flex;flex-direction:column;gap:0;margin-top:36px}
 /* 행 높이는 이 padding 이 거의 다 결정한다 (글자 크기는 그대로 두고 여백만 조절할 것) */
 .skill-group{
-  display:grid;grid-template-columns:160px 1fr;gap:24px;align-items:start;
+  display:grid;grid-template-columns:164px 1fr;gap:16px;align-items:start;
   padding:13px 0;
   border-top:1px solid var(--line);
 }
 .skill-group:last-child{border-bottom:1px solid var(--line)}
 .skill-label{
   font-family:var(--mono);
-  font-size:12px;font-weight:600;letter-spacing:1.5px;
+  font-size:12px;font-weight:600;letter-spacing:.5px;   /* 12px 라벨(기술 · 회사명 · 연락처)은 모두 같은 자간 */
+  white-space:nowrap;   /* "FRONTEND & BACKEND" 가 두 줄로 꺾이면 그 줄만 높아진다 */
   color:var(--muted);padding-top:7px;
+}
+
+/* ─────────────────────────────── 학력·경력 타임라인 (Timeline 섹션)
+   PC: 가로 한 줄 (날짜 → 점과 선 → 학교/회사·학위/직함) / 860px 이하: 세로 한 줄
+   화면에 들어오면(.reveal 에 .in 이 붙으면) 왼쪽부터 선이 그어지고 점이 차례로 나타난다.
+   마지막 선은 끝이 흐려져 "진행 중"을 나타내고, 현재 재직 중인 점(.current)은 은은하게 퍼진다.
+   ※ 클릭되지 않는 요소라 hover 효과는 두지 않는다 */
+/* 세로로 긴 모니터에서 목차의 Timeline 을 눌러도 Experience 가 강조되지 않도록 화면 절반은 넘게 유지
+   (script.js 는 화면 위에서 45~50% 지점에 걸린 섹션을 강조한다) */
+#timeline{min-height:51vh}
+.career-line{
+  list-style:none;
+  display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);
+}
+.career-item{position:relative;--delay:0s}
+.career-item:nth-child(2){--delay:.35s}
+.career-item:nth-child(3){--delay:.7s}
+.career-item:nth-child(4){--delay:1.05s}
+.career-item:nth-child(n+5){--delay:1.4s}
+.career-date{display:block;line-height:20px}   /* 글자 크기·색은 위쪽 공통 규칙 */
+.career-item.current .career-date{color:var(--task)}
+/* 총 기간 — PC 는 날짜 아랫줄, 모바일은 날짜 옆 */
+.career-months{display:block;color:var(--text)}
+/* 점 (12px) — 세로 위치: 날짜 20px + 총 기간 20px + 간격 12px */
+.career-dot{
+  position:relative;z-index:1;
+  display:block;width:12px;height:12px;margin:12px 0 20px;
+  border-radius:50%;background:var(--bg);border:2px solid var(--accent);
+  transform:scale(0);transition:transform .4s ease var(--delay);
+}
+.career-item.current .career-dot{background:var(--task);border-color:var(--task)}
+.career-item.current .career-dot::after{
+  content:"";position:absolute;inset:-2px;border-radius:50%;
+  border:2px solid var(--task);
+  animation:careerPulse 2.4s ease-out infinite;
+}
+@keyframes careerPulse{
+  from{transform:scale(1);opacity:.7}
+  to  {transform:scale(2.6);opacity:0}
+}
+/* 선 — 이 점에서 다음 점까지. top 57px = 날짜 20 + 총 기간 20 + 간격 12 + 점 반지름 6 − 선 두께의 절반 1 */
+.career-item::before{
+  content:"";position:absolute;left:6px;top:57px;
+  width:100%;height:2px;background:rgba(88,166,255,.45);
+  transform:scaleX(0);transform-origin:left center;
+  transition:transform .5s ease var(--delay);
+}
+.career-item:last-child::before{
+  width:calc(100% - 6px);
+  background:linear-gradient(90deg,var(--task),transparent);
+}
+.career-line.in .career-dot,
+.career-line.in .career-item::before{transform:none}
+.career-info{padding-right:20px}
+.career-logo{
+  display:block;width:84px;height:32px;margin-bottom:12px;
+  object-fit:contain;object-position:left center;opacity:.88;
+}
+.career-org{color:var(--accent);font-size:12px;font-weight:400;line-height:1.6}
+.career-role{color:var(--text);font-size:15px;font-weight:600;line-height:1.5;margin-top:4px}
+.career-work{color:var(--text-2);font-size:13px;line-height:1.6;margin-top:2px}
+/* 영어는 회사명이 대부분 두 줄이라, 한 줄인 학교도 두 줄 높이를 잡아 다섯 칸의 직함 줄을 맞춘다 */
+@media (min-width:861px){
+  html:not([lang="ko"]) .career-org{min-height:3.2em}
+}
+@media (max-width:860px){
+  .career-line{grid-auto-flow:row;grid-auto-columns:auto}
+  .career-item{padding:0 0 32px 32px}
+  .career-item:last-child{padding-bottom:0}
+  .career-months{display:inline;margin-left:12px}
+  .career-dot{position:absolute;left:0;top:4px;margin:0}
+  .career-item::before,
+  .career-item:last-child::before{
+    left:5px;top:10px;width:2px;height:100%;
+    transform:scaleY(0);transform-origin:center top;
+  }
+  .career-item:last-child::before{
+    height:calc(100% - 10px);
+    background:linear-gradient(180deg,var(--task),transparent);
+  }
+  .career-info{padding:8px 0 0}
 }
 
 /* ─────────────────────────────── Experience (아코디언)
@@ -330,12 +430,8 @@ section{padding:110px 24px;max-width:1100px;margin:0 auto}
 }
 .exp-head:hover .exp-logo{opacity:1}
 .exp-head-text{display:block;flex:1;min-width:0}
-/* 글꼴은 위쪽 "큰 제목" 목록에서 --sans 로 지정됨 */
-.exp-name{
-  display:block;
-  font-size:22px;font-weight:600;letter-spacing:.3px;line-height:1.3;
-  color:var(--text);
-}
+/* 글자 모양은 맨 위 "섹션 공통 글자 규칙" 에서 지정 */
+.exp-name{display:block}
 /* 펼침 화살표 — 접힘 ∨ / 펼침 ∧ (테두리 두 변을 회전시켜 그림) */
 .exp-chevron{
   flex-shrink:0;width:10px;height:10px;
@@ -362,36 +458,29 @@ section{padding:110px 24px;max-width:1100px;margin:0 auto}
 .exp.open .exp-body{visibility:visible;opacity:1}
 /* 펼친 내용 = 기존 2단 레이아웃. .reverse 면 이미지가 우측으로 간다 */
 .exp-grid{
-  display:grid;grid-template-columns:1fr 1.2fr;gap:44px;align-items:center;
+  display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:center;
   padding:4px 6px 32px;
 }
 .exp.reverse .exp-grid{grid-template-columns:1.2fr 1fr}
 .exp-img{
-  border-radius:var(--radius);overflow:hidden;
+  overflow:hidden;
   border:1px solid var(--line);
   box-shadow:var(--shadow);aspect-ratio:4/3;
-  position:relative;
 }
 .exp-img img{width:100%;height:100%;object-fit:cover;display:block}
-.exp-img::after{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(160deg,rgba(11,15,20,0) 40%,rgba(11,15,20,.55) 100%);
-  pointer-events:none;
-}
 .exp .role{
   font-family:var(--mono);
   display:block;
   color:var(--accent);font-size:12px;font-weight:600;
-  letter-spacing:1.2px;margin-bottom:10px;
+  letter-spacing:.5px;margin-bottom:8px;
 }
 .exp .date{
-  font-family:var(--mono);
-  color:var(--muted);font-size:12.5px;font-weight:400;margin-top:9px;
+  margin-top:8px;
   display:flex;align-items:center;gap:10px;flex-wrap:wrap;
 }
 .exp-detail ul{list-style:none;padding:0}
 .exp-detail li{
-  padding:7px 0;color:#B6C2CF;font-size:13.5px;line-height:1.7;
+  padding:7px 0;color:var(--text-2);font-size:13.5px;line-height:1.7;
   border-bottom:1px solid var(--line);
   display:flex;gap:12px;
 }
@@ -403,24 +492,22 @@ section{padding:110px 24px;max-width:1100px;margin:0 auto}
 }
 .exp-detail li:last-child{border-bottom:none}
 /* 한 경력 안에서 과제를 나눌 때: 소제목(.exp-task) → ul → 용어 설명(.exp-note) */
-/* 로고 벨루가의 몸 색(#C3DCFA)을 한 단계 진하게 한 하늘색 */
-.exp-task{color:#94C6FA;font-size:14.5px;font-weight:600;line-height:1.6}
+.exp-task{color:var(--task);font-size:14.5px;font-weight:600;line-height:1.6}
 .exp-task + ul li{border-bottom:none}   /* 소제목 아래 목록은 항목 사이 구분선 없음 */
 .exp-note + .exp-task{margin-top:20px}
 .exp-detail ul + .exp-task{margin-top:13px}   /* li 아래 여백 7px 과 합쳐 위와 같은 20px */
 /* 왼쪽 여백 17px = li 의 점(5px) + gap(12px) → 설명이 본문 글자와 같은 선에서 시작 */
-.exp-note{padding-left:17px;color:#FFFACD;font-size:11px;line-height:1.7}   /* 연한 노란색 — 용어 설명 전용 */
+.exp-note{padding-left:17px;color:var(--note);font-size:11px;line-height:1.7}
 .highlight{
   margin-top:18px;padding:13px 16px;
   background:rgba(88,166,255,.07);
   border-left:2px solid var(--accent);border-radius:0 8px 8px 0;
-  /* JetBrains Mono 는 400·500·700 만 불러오므로 600 대신 500 을 쓴다 */
-  font-size:12.5px;line-height:1.7;color:var(--text);font-weight:400;
+  font-size:13px;line-height:1.7;color:var(--text);font-weight:400;
 }
 /* 과제 중간에 들어가는 배너 (경력 #4 의 참고 링크): 위 본문과 같은 선에서 시작, 다음 과제와는 20px */
 .exp-task + ul + .highlight{margin:6px 0 0 17px}
 .highlight + .exp-task{margin-top:20px}
-.highlight a{font-family:var(--mono);font-size:13px;text-decoration:none}
+.highlight a{text-decoration:none;overflow-wrap:anywhere}   /* 좁은 화면에서 긴 주소가 배너 밖으로 나가지 않게 */
 .highlight a:hover{text-decoration:underline}
 
 /* RAG 정확도 막대 */
@@ -438,34 +525,25 @@ section{padding:110px 24px;max-width:1100px;margin:0 auto}
 .acc-fill{height:100%;background:linear-gradient(90deg,var(--accent-2),var(--accent));border-radius:3px;width:0;transition:width 1.5s ease}
 
 /* ─────────────────────────────── Publications */
-/* ※ 카드 자체는 클릭되지 않는다 (안쪽 .pub-link 만 링크) — 그래서 카드에는
+/* ※ 카드 자체는 클릭되지 않는다 (안쪽 .highlight 의 링크만) — 그래서 카드에는
      hover 로 떠오르거나 테두리 색이 바뀌는 효과를 두지 않는다 */
-.pub-card{
-  background:var(--bg-elev);border-radius:var(--radius);padding:32px;
-  border:1px solid var(--line);
+/* 논문·학력·수상 공통 — 박스와 배경색 없이 경력(.timeline / .exp)처럼 위아래 가로줄만.
+   좌우 6px(모바일 4px)는 .exp-head 의 좌우 여백과 같은 값 — 네 섹션의 글자 시작 위치가 맞는다 */
+.pub-card, .edu-card, .award-grid{
+  padding:32px 6px;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
 }
-.pub-card .meta{
-  font-family:var(--mono);
-  color:var(--muted);font-size:12px;font-weight:400;letter-spacing:.8px;margin-bottom:10px;
-}
-.pub-card h3{font-size:21px;font-weight:600;color:var(--text);margin-bottom:14px;letter-spacing:.3px;line-height:1.45}
-.pub-link{
-  display:inline-block;
-  font-family:var(--mono);font-size:12.5px;font-weight:400;
-  color:var(--accent);text-decoration:none;
-  padding:7px 13px;border:1px solid rgba(88,166,255,.35);border-radius:8px;
-  transition:background .25s ease, border-color .25s ease;
-}
-.pub-link:hover{background:rgba(88,166,255,.1);border-color:var(--accent)}
-.pub-card p{margin-top:18px;color:#B6C2CF;font-size:13.5px;line-height:1.85}
+/* 논문을 추가했을 때 카드 사이의 줄이 두 겹이 되지 않게 한다 */
+.pub-card + .pub-card{border-top:none}
+.pub-card .meta{margin-bottom:8px}
+.pub-card h3{margin-bottom:14px}
+.pub-card p{margin-top:18px;color:var(--text-2);font-size:13.5px;line-height:1.85}
+.pub-card .exp-note{padding-left:0;color:var(--note);font-size:11px;line-height:1.7}   /* 바로 위 .pub-card p 보다 우선하도록 다시 지정 */
 .pub-card p strong{color:var(--accent);font-weight:600}   /* 명시 — 기본값 bold(700)는 한 단계 낮춘 굵기 체계보다 두껍다 */
-.pub-card p em{color:var(--text);font-style:normal;border-bottom:1px dashed var(--muted)}
 
 /* ─────────────────────────────── Education */
 .edu-card{
   display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:center;
-  background:var(--bg-elev);border-radius:var(--radius);padding:40px;
-  border:1px solid var(--line);
 }
 /* 교표 + 학교명·학위를 한 줄로 묶는 머리 부분.
    가로형 워드마크를 쓸 때는 글자가 겹쳐 보여 제목 "위"에 뒀지만,
@@ -479,11 +557,9 @@ section{padding:110px 24px;max-width:1100px;margin:0 auto}
   object-fit:contain;
   opacity:.95;
 }
-.edu-card h3{font-size:28px;font-weight:600;color:var(--text);margin-bottom:8px;letter-spacing:.3px}
+.edu-card h3{margin-bottom:8px}
 /* Experience 의 .date 와 같은 구성 — 텍스트 옆에 배지가 붙을 수 있도록 flex */
 .edu-card .meta{
-  font-family:var(--mono);
-  color:var(--muted);font-size:13px;font-weight:400;
   display:flex;align-items:center;gap:10px;flex-wrap:wrap;
 }
 /* 우등 졸업 표시 — 알약(테두리+배경) 모양이었으나 사용자 요청으로 글자만 남김.
@@ -496,8 +572,28 @@ section{padding:110px 24px;max-width:1100px;margin:0 auto}
 }
 /* 이모지는 letter-spacing 이 뒤에 붙어 간격이 벌어지므로 0 으로 되돌린다 */
 .badge-emoji{font-size:12px;letter-spacing:0}
+/* 학점 — 배지 안에 넣어서 줄이 넘어갈 때 "최우등 졸업"과 떨어지지 않게 한다 */
+.badge-gpa{color:var(--note);margin-left:5px}
+/* 이수 과목 — 영역마다 한 줄 (왼쪽 영역 이름 · 오른쪽 과목명). 박스·테두리·배경 없이 글자만 */
+.course-list{display:flex;flex-direction:column;gap:16px}
+.course-row{display:grid;grid-template-columns:124px 1fr;gap:16px;align-items:baseline}
+/* 굵기는 같은 색을 쓰는 경력 과제 소제목(.exp-task)과 똑같이 600 */
+.course-label{color:var(--task);font-size:13px;font-weight:600;letter-spacing:.3px;white-space:nowrap}
+/* flex 인 이유: 줄이 넘칠 때 과목명 중간이 아니라 과목 단위로 넘어가고,
+   HTML 의 줄바꿈 공백이 사라져 "/" 좌우 여백이 정확히 12px 이 된다 */
+.course-names{
+  display:flex;flex-wrap:wrap;
+  font-size:13px;   /* 학과·기간 줄(맨 위 공통 규칙), 영역 이름(.course-label)과 같은 크기 — 셋을 함께 바꿀 것 */
+  line-height:1.6;color:var(--course-text);
+}
+/* "/" 는 앞 과목의 뒤에 붙인다 — 줄이 넘어가도 새 줄이 "/" 로 시작하지 않는다 */
+.course-names span:not(:last-child)::after{content:'/';margin:0 12px;color:var(--course-sep)}
+/* 좁은 화면 — 영역 이름을 과목명 위로 */
+@media (max-width:640px){
+  .course-row{grid-template-columns:1fr;gap:4px}
+}
 .edu-img{
-  border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;
+  overflow:hidden;aspect-ratio:4/3;
   border:1px solid var(--line);box-shadow:var(--shadow);
 }
 /* 세로 사진(900×1600)을 4:3 틀에 잘라 넣으므로 기본 중앙 크롭이면 사자상만 보임.
@@ -508,25 +604,21 @@ section{padding:110px 24px;max-width:1100px;margin:0 auto}
 /* 왼쪽 칼럼(수상 위 · 자격증 아래) + 오른쪽 사진.
    사진 칸이 왼쪽 칼럼 높이를 따라가도록 align-items 는 기본값(stretch)으로 둔다 —
    여기에 align-items:start 를 넣으면 사진이 위에만 붙고 아래가 비어 보인다. */
-.award-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
-.award-col{display:flex;flex-direction:column;gap:24px}
-.award-card, .cert-card{
-  background:var(--bg-elev);border-radius:var(--radius);padding:28px;
-  border:1px solid var(--line);
-}
-/* ※ 수상 카드도 클릭 대상이 아니므로 hover 효과 없음 */
-.award-card{
-  background:linear-gradient(150deg,#132A45,#0D1B2A);
-  border:1px solid rgba(88,166,255,.3);
-}
+/* 섹션 위아래 가로줄과 바깥 여백은 Publications 의 공통 규칙(.pub-card, .edu-card, .award-grid)에 있다 */
+/* 칸 비율은 .edu-card 와 같게 — 학력·수상 사진의 폭과 시작 위치가 맞는다 */
+.award-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:48px}
+.award-col{display:flex;flex-direction:column}
+/* 수상과 자격증은 박스·배경색 없이 사이의 가로줄 하나로만 나눈다.
+   ※ 수상 블록도 클릭 대상이 아니므로 hover 효과 없음 */
+.award-card{padding-bottom:28px;border-bottom:1px solid var(--line)}
+.cert-card{padding-top:28px}
 /* 사진 — 왼쪽 칼럼 높이에 맞춰 채운다.
    ※ img 를 position:absolute 로 띄우는 게 핵심이다. 원본이 1200×1600 세로 사진이라
-     그냥 두면 사진 자신의 높이가 행 높이를 결정해 버려서, 왼쪽 자격증 카드 아래에
+     그냥 두면 사진 자신의 높이가 행 높이를 결정해 버려서, 왼쪽 자격증 표 아래에
      빈 공간이 크게 남는다. absolute 로 빼면 행 높이는 왼쪽 칼럼이 정하고
      사진은 그 높이를 채우기만 한다. */
 .award-photo{
   position:relative;overflow:hidden;
-  border-radius:var(--radius);
   border:1px solid var(--line);box-shadow:var(--shadow);
   min-height:280px;
 }
@@ -538,31 +630,30 @@ section{padding:110px 24px;max-width:1100px;margin:0 auto}
    "같은 층위의 다른 묶음"으로 읽히게 한다. 라벨이 없으면 자격증 카드는
    제목 없이 표만 있는 상태가 되어 수상 카드와 한 덩어리처럼 보인다. */
 .award-card .label, .cert-card .label{
-  font-family:var(--mono);
-  font-size:11px;font-weight:600;letter-spacing:1.5px;
+  font-family:var(--mono);color:var(--accent);
+  font-size:15px;   /* 표 내용(13px)보다 조금 크게, 수상명(22px)보다는 작게 */
+  font-weight:600;letter-spacing:1px;
   margin-bottom:12px;
 }
-/* 색으로 두 블록을 갈라놓는다 — 수상은 파랑(파란 그라데이션 카드와 한 세트),
-   자격증은 흰색. 자격증 라벨을 --muted 로 두면 바로 아래 표의 머리줄과
-   같은 회색·같은 크기가 되어 둘 중 무엇이 제목인지 알 수 없게 된다. */
-.award-card .label{color:var(--accent)}
-.cert-card .label{color:var(--text);margin-bottom:4px}
+/* 자격증 라벨은 바로 아래 표 머리줄에 위쪽 여백(14px)이 있어서 간격을 좁게 준다 */
+.cert-card .label{margin-bottom:4px}
 /* ※ .cert-card .label 에 border-bottom 을 주지 말 것 — 아래 th 의 밑줄과
      가로선이 두 줄로 겹쳐 보인다. 간격은 th 의 위쪽 padding(14px)이 만든다 */
-.award-card h3{font-size:22px;font-weight:600;letter-spacing:.3px;line-height:1.35;margin-bottom:8px;color:var(--text)}
-.award-card .date{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.award-card h3{margin-bottom:8px}
 
 .cert-table{width:100%;border-collapse:collapse;font-family:var(--mono)}
 .cert-table th, .cert-table td{
   text-align:left;padding:14px 8px;font-size:13px;
   border-bottom:1px solid var(--line);
 }
+/* 박스가 없으므로 첫 칸의 왼쪽 여백을 없애 라벨과 글자 시작 위치를 맞춘다 */
+.cert-table th:first-child, .cert-table td:first-child{padding-left:0}
 /* 머리줄은 위의 CERTIFICATIONS 라벨보다 한 단계 약하게 (500 · 좁은 자간) —
    같은 굵기로 두면 라벨과 구별되지 않고 제목이 두 줄인 것처럼 보인다 */
-.cert-table th{color:var(--muted);font-weight:400;letter-spacing:.5px;font-size:11px}
-.cert-table td{color:#B6C2CF}
-.cert-table td:first-child{font-weight:600;color:var(--text)}
-.cert-table td:nth-child(2){color:var(--accent-2)}
+.cert-table th{color:var(--task);font-weight:400;letter-spacing:.5px;font-size:11px}
+/* 세 칸 모두 같은 흰색 — 자격증명만 굵기로 구분한다 */
+.cert-table td{color:var(--text)}
+.cert-table td:first-child{font-weight:600}
 .cert-table tr:last-child td{border-bottom:none}
 
 /* ─────────────────────────────── Contact */
@@ -580,6 +671,7 @@ section{padding:110px 24px;max-width:1100px;margin:0 auto}
    → 각 줄을 따로 가운데 정렬하면 값의 시작 위치가 들쭉날쭉해진다. */
 .contact-list{
   display:grid;grid-template-columns:auto auto auto auto;
+  grid-auto-rows:minmax(26px,auto);   /* 복사 버튼(26px)이 없는 GITHUB 줄도 같은 높이로 */
   align-items:center;gap:12px 14px;
   width:max-content;max-width:100%;
   margin:0 auto;text-align:left;
@@ -592,13 +684,15 @@ section{padding:110px 24px;max-width:1100px;margin:0 auto}
 /* 아이콘 색 — SVG 안이 fill="currentColor" 라서 여기 color 만 바꾸면 된다.
    기술 스택 칩과 달리 연락처는 각자 다른 색을 준다(사용자 요청).
    GitHub 은 원래 브랜드가 흑백이라 흰색이 정색이다. */
-.i-mail{color:#F0883E}      /* 주황 */
-.i-phone{color:#D2A8FF}     /* 보라 */
+.i-mail{color:#FFD43B}      /* 노랑 */
+.i-phone{color:#34C759}     /* 초록 — 전화 아이콘에만 쓰는 색 (사용자 요청) */
 .i-github{color:#E6EDF3}    /* 흰색 — GitHub 브랜드색 */
-.i-linkedin{color:#70B5F9}  /* LinkedIn 파랑 (다크 배경용 밝은 톤) */
+/* LinkedIn 공식 로고색 — 파란 바탕에 흰 "in". SVG 의 "in" 은 뚫려 있어서 뒤에 흰색을 깐다.
+   흰색을 80% 크기로만 까는 이유: 전체에 깔면 둥근 모서리 밖으로 흰색이 삐져나온다 */
+.i-linkedin{color:#0A66C2;background:linear-gradient(#fff,#fff) center/80% 80% no-repeat}
 .contact-row .label{
   font-family:var(--mono);
-  font-size:11px;color:var(--muted);font-weight:400;letter-spacing:1.2px;
+  font-size:12px;color:var(--muted);font-weight:400;letter-spacing:.5px;
 }
 .contact-row .value{
   font-family:var(--mono);font-size:14px;font-weight:400;
@@ -668,11 +762,14 @@ footer{
   .award-photo{min-height:0;aspect-ratio:4/3}
   .exp-head{padding:20px 4px;gap:14px}
   .exp-logo{width:66px;height:28px}
-  .exp-name{font-size:19px}
+  .exp-img{order:1}   /* 한 칸일 때는 .reverse 와 상관없이 글 → 사진 순서 (학력·수상과 같게) */
+  .exp-grid{padding:4px 4px 26px}   /* 아래 카드 여백(26px 4px)과 같은 값 */
+  .exp-name, .pub-card h3, .edu-card h3, .award-card h3{font-size:19px}
   .skill-group{grid-template-columns:1fr;gap:12px}
   .skill-label{padding-top:0}
-  section{padding:80px 20px}
-  .edu-card{padding:26px}
+  section, .contact{padding:80px 20px}
+  #about{padding-top:108px}   /* 고정된 상단바(약 60px) 아래로 사진이 바짝 붙지 않게 */
+  .pub-card, .edu-card, .award-grid{padding:26px 4px}
 }
 
 /* 인쇄·PDF 저장 시에는 접힌 경력도 모두 펼쳐서 나오게 한다 (이력서로 뽑는 경우) */
@@ -680,6 +777,8 @@ footer{
   .exp-panel{grid-template-rows:1fr}
   .exp-body{visibility:visible;opacity:1}
   .exp-chevron{display:none}
+  .career-line{opacity:1;transform:none}
+  .career-dot,.career-item::before,.career-item:last-child::before{transform:none}
 }
 
 /* 동작 줄이기 설정을 켠 사용자는 애니메이션 없이 최종 상태로 */
@@ -689,7 +788,7 @@ footer{
     animation-duration:.001ms !important;
     animation-iteration-count:1 !important;
     transition-duration:.001ms !important;
+    transition-delay:0s !important;
   }
   .reveal{opacity:1;transform:none}
-  .toc{opacity:1;transform:translate(0,-50%)}
 }

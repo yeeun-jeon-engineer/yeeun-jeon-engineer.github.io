@@ -101,6 +101,18 @@ const sectionObserver = new IntersectionObserver((entries) => {
 }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
 tocSections.forEach(s => sectionObserver.observe(s));
 
+/* 타임라인의 재직 중 총 기간 — data-since("연-월")부터 이번 달까지, 시작한 달과 이번 달을 모두 포함.
+   두 언어 모두 영어로 표시한다 (예: 1 year 6 months). 0인 단위는 빼고, 1일 때는 s 를 붙이지 않는다 */
+document.querySelectorAll('[data-since]').forEach(el => {
+  const [year, month] = el.dataset.since.split('-').map(Number);
+  const now = new Date();
+  const total = (now.getFullYear() - year) * 12 + (now.getMonth() + 1 - month) + 1;
+  el.textContent = [[Math.floor(total / 12), 'year'], [total % 12, 'month']]
+    .filter(([n]) => n > 0)
+    .map(([n, unit]) => n + ' ' + unit + (n === 1 ? '' : 's'))
+    .join(' ');
+});
+
 /* 정확도 막대 채우기 — data-pct 값을 CSS 너비로 옮기면 트랜지션이 돈다 */
 function fillBars(root){
   root.querySelectorAll('.acc-fill').forEach(el => {

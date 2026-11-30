@@ -31,7 +31,7 @@
 
 <!-- ===============================================================
      포트폴리오 편집 가이드 (관리자용)
-     ※ 사이트는 영어(기본) / 한국어 두 언어. 오른쪽 위 원형 국기 버튼으로 전환한다.
+     ※ 사이트는 영어(기본) / 한국어 두 언어. 오른쪽 위 ENG | KOR 스위치로 전환한다.
      ◆ 언어별 글 수정 규칙
        - 같은 내용을 두 번 적는다: data-lang="en" 요소 + data-lang="ko" 요소
          예) <span data-lang="en">Experience.</span><span data-lang="ko">경력.</span>
@@ -46,6 +46,7 @@
                       ※ 큰 사진을 넣었다면 `python compress_images.py` 로 압축
      ◆ 섹션 순서
        ABOUT         — 첫 화면 · 소개 + 기술 스택
+       TIMELINE      — 학력·경력 한눈에 보기 (EDUCATION / EXPERIENCE 요약)
        EXPERIENCE    — 경력 (가장 자주 수정)
        PUBLICATIONS  — 논문
        EDUCATION     — 학력
@@ -61,11 +62,12 @@
 
 <!-- 좌측 목차 + 상단 네비게이션 -->
 <!-- ※ 섹션을 추가/삭제하면 아래 두 목록의 <a> 항목도 함께 수정 -->
-<!-- ※ data-target 값 = <section id="..."> 값. script.js 가 이걸 보고 현재 섹션에 색을 칠한다 -->
-<!-- ※ 목차 글자가 길어지면 본문과 겹칠 수 있음 — styles.css 의 .toc { left: … } 주석 참고 -->
+<!-- ※ data-target 값 = <section id="..."> 값. script.js 가 이걸 보고 현재 섹션을 크고 파랗게 강조한다 -->
+<!-- ※ 목차 글자가 길어지면 본문과 겹칠 수 있음 — styles.css 의 "좌측 목차(TOC)" 주석 참고 -->
 <aside class="toc" id="toc" aria-label="Table of contents" data-ko-aria-label="목차">
   <ul>
     <li><a href="#about" data-target="about"><span data-lang="en">About</span><span data-lang="ko">소개</span></a></li>
+    <li><a href="#timeline" data-target="timeline"><span data-lang="en">Timeline</span><span data-lang="ko">타임라인</span></a></li>
     <li><a href="#experience" data-target="experience"><span data-lang="en">Experience</span><span data-lang="ko">경력</span></a></li>
     <li><a href="#publications" data-target="publications"><span data-lang="en">Publications</span><span data-lang="ko">논문</span></a></li>
     <li><a href="#education" data-target="education"><span data-lang="en">Education</span><span data-lang="ko">학력</span></a></li>
@@ -78,7 +80,7 @@
   <div class="nav-inner">
     <a class="logo" href="#top">
       <img class="logo-mark" src="images/yeeun-jeon-beluga-logo.png" alt="" width="199" height="96" />
-      <span><span data-lang="en">Yeeun Jeon</span><span data-lang="ko">전예은</span></span>
+      <span>Yeeun Jeon</span>   <!-- 두 언어 공통 -->
     </a>
 
     <!-- 오른쪽 묶음: 메뉴 링크 · 언어 전환 국기 · (모바일) 햄버거 -->
@@ -194,6 +196,79 @@
 
 
 <!-- ═══════════════════════════════════════════════════════════════
+     TIMELINE — 학력·경력 타임라인
+     EDUCATION 의 학교·학위·기간과 EXPERIENCE 의 회사·직함·기간을 한눈에 보여주는 요약
+     ⚠ 학력·경력을 추가/수정하면 여기도 함께 고칠 것 (자동으로 바뀌지 않음)
+     ◆ 추가 = <li class="career-item"> 블록을 복사. 현재 재직 중인 곳에만 current 를 붙인다
+     ◆ 순서 = 시작일이 빠른 순 (학교는 재학 중 인턴 기간과 겹치지만 먼저 시작했으므로 맨 앞)
+     ◆ 항목 간격은 모두 같다 (실제 기간의 길이와는 상관없음)
+     ◆ 영어 회사명의 &nbsp; = 줄이 "회사명 ·" 과 "부서명" 사이에서 바뀌게 하는 공백 (지우지 말 것)
+     ◆ 총 기간(.career-months) = 두 언어 모두 영어로 "4 years 6 months" 처럼 적는다. 1년 미만이면 개월만
+       - 시작한 달과 끝난 달을 모두 포함해서 센다 (2024.03 – 2024.06 → 4 months)
+       - 끝난 활동은 직접 적는다 (날짜를 고치면 총 기간도 함께 고칠 것)
+       - 재직 중인 곳은 data-since="시작 연-월" 을 보고 script.js 가 오늘 기준으로 계산한다
+         퇴사하면 data-since 속성을 지우고 최종 기간을 직접 적을 것
+     ═══════════════════════════════════════════════════════════════ -->
+<section id="timeline">
+  <div class="reveal">
+    <h2 class="section-title"><span data-lang="en">Timeline</span><span data-lang="ko">타임라인</span></h2>
+  </div>
+  <ol class="career-line reveal" aria-label="Education and career timeline" data-ko-aria-label="학력 및 경력 타임라인">
+    <li class="career-item">
+      <span class="career-date"><span data-lang="en">Mar 2021 – Aug 2025</span><span data-lang="ko">2021.03 – 2025.08</span><span class="career-months">4 years 6 months</span></span>
+      <span class="career-dot" aria-hidden="true"></span>
+      <div class="career-info">
+        <img class="career-logo" src="icons/hanyang-emblem.png" alt="" width="84" height="32" />
+        <p class="career-org"><span data-lang="en">Hanyang University</span><span data-lang="ko">한양대학교</span></p>
+        <p class="career-role"><span data-lang="en">B.S. in Data Science</span><span data-lang="ko">데이터사이언스학과 학사</span></p>
+        <p class="career-work"><span data-lang="en">Summa Cum Laude</span><span data-lang="ko">최우등 졸업</span></p>
+      </div>
+    </li>
+    <li class="career-item">
+      <span class="career-date"><span data-lang="en">Mar 2024 – Jun 2024</span><span data-lang="ko">2024.03 – 2024.06</span><span class="career-months">4 months</span></span>
+      <span class="career-dot" aria-hidden="true"></span>
+      <div class="career-info">
+        <img class="career-logo" src="icons/samsung.svg" alt="" width="84" height="32" />
+        <p class="career-org"><span data-lang="en">Samsung Electronics&nbsp;· Innovation&nbsp;Center</span><span data-lang="ko">삼성전자 · 혁신센터</span></p>
+        <p class="career-role"><span data-lang="en">Co-op Internship</span><span data-lang="ko">장기현장실습 인턴</span></p>
+        <p class="career-work"><span data-lang="en">AMR &amp; OHT Analysis</span><span data-lang="ko">AMR &amp; OHT 분석</span></p>
+      </div>
+    </li>
+    <li class="career-item">
+      <span class="career-date"><span data-lang="en">Jan 2025 – Feb 2025</span><span data-lang="ko">2025.01 – 2025.02</span><span class="career-months">2 months</span></span>
+      <span class="career-dot" aria-hidden="true"></span>
+      <div class="career-info">
+        <img class="career-logo" src="icons/hanwha.svg" alt="" width="84" height="32" />
+        <p class="career-org"><span data-lang="en">Hanwha General Insurance&nbsp;· Digital&nbsp;AI&nbsp;Center</span><span data-lang="ko">한화손해보험 · 디지털AI센터</span></p>
+        <p class="career-role"><span data-lang="en">Intern</span><span data-lang="ko">체험형 인턴</span></p>
+        <p class="career-work"><span data-lang="en">RAG Chatbot Development</span><span data-lang="ko">RAG 챗봇 개발</span></p>
+      </div>
+    </li>
+    <li class="career-item">
+      <span class="career-date"><span data-lang="en">Mar 2025 – May 2025</span><span data-lang="ko">2025.03 – 2025.05</span><span class="career-months">3 months</span></span>
+      <span class="career-dot" aria-hidden="true"></span>
+      <div class="career-info">
+        <img class="career-logo" src="icons/samsung.svg" alt="" width="84" height="32" />
+        <p class="career-org"><span data-lang="en">Samsung Electronics&nbsp;· AI&nbsp;Center</span><span data-lang="ko">삼성전자 · AI센터</span></p>
+        <p class="career-role"><span data-lang="en">Co-op Internship</span><span data-lang="ko">장기현장실습 인턴</span></p>
+        <p class="career-work"><span data-lang="en">Query Rewrite Module Development</span><span data-lang="ko">Query Rewrite 모듈 개발</span></p>
+      </div>
+    </li>
+    <li class="career-item current">
+      <span class="career-date"><span data-lang="en">Jun 2025 – Present</span><span data-lang="ko">2025.06 – 현재</span><span class="career-months" data-since="2025-06">1 year 6 months</span></span>
+      <span class="career-dot" aria-hidden="true"></span>
+      <div class="career-info">
+        <img class="career-logo" src="icons/hanwha.svg" alt="" width="84" height="32" />
+        <p class="career-org"><span data-lang="en">Hanwha General Insurance&nbsp;· AI&nbsp;Research&nbsp;Center</span><span data-lang="ko">한화손해보험 · AI리서치센터</span></p>
+        <p class="career-role"><span data-lang="en">AI Engineer <span class="nowrap">(Full-time)</span></span><span data-lang="ko">AI 엔지니어 (정규직)</span></p>
+        <p class="career-work"><span data-lang="en">AI Service Development &amp; Planning</span><span data-lang="ko">AI 서비스 개발 및 기획</span></p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
      EXPERIENCE — 경력 (가장 자주 수정)
      ───────────────────────────────────────────────────────────────
      ◆ 접었다 펴는 구조(아코디언)
@@ -208,6 +283,7 @@
        5. ⚠ id 를 반드시 새 번호로 바꿀 것 — 버튼의 aria-controls 와
           패널의 id 가 짝이 맞아야 함 (exp-1 ↔ exp-1)
        6. 이미지: images/ 폴더에 추가 → .exp-img > img 의 src 변경
+     ◆ ⚠ 회사·직함·기간을 바꾸면 TIMELINE 섹션(.career-line)도 함께 수정
      ◆ 과제별 소제목: <h4 class="exp-task">, 용어 설명: <p class="exp-note"> (경력 #1 참고)
      ◆ 강조 배너 추가:  <div class="highlight">내용</div>
      ◆ 정확도 막대 추가 (지금은 쓰는 곳 없음): .highlight 자리에 아래를 넣고 숫자만 수정
@@ -374,7 +450,7 @@
           <img class="exp-logo" src="icons/hanwha.svg" alt="" width="96" height="36" loading="lazy" />
           <span class="exp-head-text">
             <span class="role"><span data-lang="en">HANWHA GENERAL INSURANCE · AI RESEARCH CENTER</span><span data-lang="ko">한화손해보험 · AI리서치센터</span></span>
-            <span class="exp-name"><span data-lang="en">AI Engineer — AI Service Development &amp; Planning</span><span data-lang="ko">AI 엔지니어 — AI 서비스 개발 및 기획</span></span>
+            <span class="exp-name"><span data-lang="en">AI Engineer <span class="nowrap">(Full-time)</span> — AI Service Development &amp; Planning</span><span data-lang="ko">AI 엔지니어 (정규직) — AI 서비스 개발 및 기획</span></span>
             <span class="date"><span data-lang="en">Jun 2025 – Present</span><span data-lang="ko">2025.06 – 현재</span></span>
           </span>
           <span class="exp-chevron" aria-hidden="true"></span>
@@ -454,25 +530,20 @@
   <div class="pub-card reveal">
     <div class="meta">IEEE · 2024</div>
     <h3>Digital Health Sensor Data in Autism: Developing Few-Shot Learning Approaches for Traditional Machine Learning Classifiers</h3>
-    <a class="pub-link" href="https://ieeexplore.ieee.org/abstract/document/10780502/" target="_blank" rel="noopener">ieeexplore.ieee.org/document/10780502 →</a>
+    <div class="highlight"><span data-lang="en">View Paper →</span><span data-lang="ko">논문 확인 →</span> <a href="https://ieeexplore.ieee.org/abstract/document/10780502/" target="_blank" rel="noopener">ieeexplore.ieee.org/document/10780502</a></div>
     <!-- 논문 제목(h3)은 원문이 영어이므로 두 언어 공통 -->
-    <p data-lang="ko">
-      <strong>SMOTE_FSL</strong> — Random Forest, SVM 같은 전통적인 머신러닝 모델이
-      아주 작은 데이터셋에서도 효과적으로 학습할 수 있게 해 주는 데이터 증강 알고리즘입니다.
-      기존 SMOTE 는 소수 클래스 분포의 <em>안쪽</em>에서만 샘플을 합성하지만, 임상 데이터처럼
-      표본이 작으면 수집된 데이터가 질병의 전체 특성을 대표하기 어렵습니다.
-      SMOTE_FSL 은 <em>padding</em> 파라미터에 <strong>Statistical Inversion</strong>을 적용해,
-      원본 데이터의 범위를 <em>벗어난</em> 합성 샘플도 의도적으로 생성할 수 있게 합니다.
-    </p>
-    <p data-lang="en">
-      <strong>SMOTE_FSL</strong> — a data augmentation algorithm that lets traditional ML models such as
-      Random Forest and SVM train effectively even on very small datasets.
-      Standard SMOTE only synthesizes samples <em>inside</em> the minority class distribution, but when the
-      sample is small — as clinical data usually is — the collected data rarely represents the full
-      characteristics of a disease.
-      SMOTE_FSL applies <strong>Statistical Inversion</strong> to the <em>padding</em> parameter, deliberately
-      allowing synthetic samples to be generated <em>beyond</em> the range of the original data.
-    </p>
+    <div data-lang="ko">
+      <p>Autism 같은 임상 연구는 참가자가 50명도 안 되는 경우가 많아서, 대량의 데이터가 필요한 Deep Learning을 쓰기 어렵습니다. 적은 데이터로 학습하는 Few-Shot Learning(FSL)도 대부분 이미지·텍스트용 DL에 맞춰져 있어, 센서나 생체 신호 데이터에는 적용하기 어려웠습니다.</p>
+      <p>이 논문은 Random Forest, SVM 같은 전통적인 ML 모델에서도 FSL을 쓸 수 있게 해 주는 data augmentation 알고리즘 <strong>SMOTE_FSL</strong>을 제안합니다. 기존 SMOTE는 원본 데이터 분포의 안쪽만 채워 넣지만, SMOTE_FSL은 <strong>Statistical Inversion</strong>을 적용해 원본 범위를 벗어난 합성 샘플도 만들어 냅니다. 적게 모은 데이터가 질병의 전체 특성을 다 담지 못한다는 한계를 보완하려는 것입니다.</p>
+      <p>로봇 반려동물과 wearable 센서로 수집한 데이터(Autism 5명, Neurotypical 12명)로 실험한 결과, SMOTE_FSL은 VAE, GAN 같은 DL 기반 FSL 방법과 비슷한 성능을 냈습니다(Autism: Accuracy 80%, AUC 0.888). 이를 통해 FSL을 다양한 헬스케어 데이터로 넓히고, feature selection으로 질환과 관련된 중요한 요인을 찾는 분석도 가능해집니다.</p>
+      <p class="exp-note">* Statistical Inversion: 합성 샘플이 가끔은 원본 데이터의 범위를 벗어나도록 만드는 방식으로, pad, k, skew_x 같은 파라미터로 조절하며 이 값들은 hyperparameter tuning으로 자동으로 찾을 수 있습니다.</p>
+    </div>
+    <div data-lang="en">
+      <p>Clinical studies on conditions such as autism often have fewer than 50 participants, which makes it hard to use deep learning (DL), since it needs large amounts of data. Few-Shot Learning (FSL), which learns from small datasets, is also mostly designed for image and text DL models, so it has been hard to apply to sensor and biosignal data.</p>
+      <p>This paper proposes <strong>SMOTE_FSL</strong>, a data augmentation algorithm that makes FSL possible with traditional ML models such as Random Forest and SVM. Standard SMOTE only fills in the inside of the original data distribution, but SMOTE_FSL applies <strong>Statistical Inversion</strong> to also generate synthetic samples beyond the original range. This addresses the problem that a small dataset cannot capture the full characteristics of a disease.</p>
+      <p>In experiments on data collected with robotic pets and wearable sensors (5 autism and 12 neurotypical participants), SMOTE_FSL performed comparably to DL-based FSL methods such as VAEs and GANs (Autism: Accuracy 80%, AUC 0.888). This makes it possible to extend FSL to a wider range of healthcare data and to use feature selection to identify important factors related to a condition.</p>
+      <p class="exp-note">* Statistical Inversion: a method that lets synthetic samples occasionally fall outside the range of the original data. It is controlled by parameters such as pad, k, and skew_x, whose values can be found automatically through hyperparameter tuning.</p>
+    </div>
   </div>
 </section>
 
@@ -480,7 +551,10 @@
 <!-- ═══════════════════════════════════════════════════════════════
      EDUCATION — 학력
      • 학교명: <h3>, 메타정보(전공·기간): .meta
-     • 과목 추가/삭제 = <span class="chip">과목명</span> 한 줄
+       ⚠ 학교·학위·기간·최우등 표기를 바꾸면 TIMELINE 섹션(.career-line)도 함께 수정
+     • 과목 추가/삭제 = 해당 영역의 .course-names 안에 <span>과목명</span> 한 줄
+       (구분자 "/" 는 자동으로 붙으니 직접 적지 말 것. 영어·한국어 목록 둘 다 고칠 것)
+     • 영역 이름 색: styles.css 맨 위 :root 의 task 변수 (경력 과제 소제목과 같은 색)
      • 사진: images/university_data_science.JPG 교체
      ═══════════════════════════════════════════════════════════════ -->
 <section id="education">
@@ -499,36 +573,85 @@
         <div>
           <h3><span data-lang="en">Hanyang University</span><span data-lang="ko">한양대학교</span></h3>
           <div class="meta">
-            <span data-lang="en">B.S. in Data Science · Mar 2021 – Aug 2025</span>
-            <span data-lang="ko">데이터사이언스학부 학사 · 2021.03 – 2025.08</span>
+            <span data-lang="en">B.S. in Data Science · <span class="nowrap">Mar 2021 – Aug 2025</span></span>
+            <span data-lang="ko">데이터사이언스학과 학사 · <span class="nowrap">2021.03 – 2025.08</span></span>
             <!-- aria-hidden = 스크린리더가 "트로피"를 먼저 읽지 않도록 (장식용) -->
-            <span class="badge-honor"><span class="badge-emoji" aria-hidden="true">🏆</span><span data-lang="en">SUMMA CUM LAUDE</span><span data-lang="ko">최우등 졸업</span></span>
+            <span class="badge-honor"><span class="badge-emoji" aria-hidden="true">🏆</span><span data-lang="en">SUMMA CUM LAUDE</span><span data-lang="ko">최우등 졸업</span><span class="badge-gpa">4.2/4.5</span></span>
           </div>
         </div>
       </div>
-      <div class="chips" data-lang="en">
-        <span class="chip">Probability &amp; Statistics</span>
-        <span class="chip">Data Structures</span>
-        <span class="chip">Machine Learning I · II</span>
-        <span class="chip">Algorithms &amp; Problem Solving</span>
-        <span class="chip">Intelligent Robotics</span>
-        <span class="chip">Human-Computer Interaction</span>
-        <span class="chip">Artificial Intelligence</span>
-        <span class="chip">Data Science</span>
-        <span class="chip">Computer Vision</span>
-      </div>
+      <!-- 이수 과목: 영역(.course-row)마다 한 줄. 과목 사이 "/" 는 styles.css 가 자동으로 넣는다 -->
+      <dl class="course-list" data-lang="en">
+        <div class="course-row">
+          <dt class="course-label">AI · Data</dt>
+          <dd class="course-names">
+            <span>Machine Learning I · II</span>
+            <span>Artificial Intelligence</span>
+            <span>Computer Vision</span>
+            <span>Data Science</span>
+          </dd>
+        </div>
+        <div class="course-row">
+          <dt class="course-label">CS Fundamentals</dt>
+          <dd class="course-names">
+            <span>Data Structures</span>
+            <span>Algorithms &amp; Problem Solving</span>
+            <span>Object-Oriented System Design</span>
+          </dd>
+        </div>
+        <div class="course-row">
+          <dt class="course-label">Math · Statistics</dt>
+          <dd class="course-names">
+            <span>Probability &amp; Statistics</span>
+            <span>Calculus I · II</span>
+            <span>Linear Algebra</span>
+            <span>Discrete Mathematics</span>
+          </dd>
+        </div>
+        <div class="course-row">
+          <dt class="course-label">Robotics · HCI</dt>
+          <dd class="course-names">
+            <span>Intelligent Robotics</span>
+            <span>Human-Computer Interaction</span>
+          </dd>
+        </div>
+      </dl>
       <!-- 과목을 추가/삭제하면 위(영어) 목록도 같이 맞출 것 -->
-      <div class="chips" data-lang="ko">
-        <span class="chip">확률 및 통계</span>
-        <span class="chip">자료구조</span>
-        <span class="chip">기계학습 I · II</span>
-        <span class="chip">알고리즘 및 문제해결</span>
-        <span class="chip">지능로봇</span>
-        <span class="chip">인간-컴퓨터 상호작용</span>
-        <span class="chip">인공지능</span>
-        <span class="chip">데이터사이언스</span>
-        <span class="chip">컴퓨터비전</span>
-      </div>
+      <dl class="course-list" data-lang="ko">
+        <div class="course-row">
+          <dt class="course-label">AI · 데이터</dt>
+          <dd class="course-names">
+            <span>머신러닝 I · II</span>
+            <span>인공지능</span>
+            <span>컴퓨터비전</span>
+            <span>데이터사이언스</span>
+          </dd>
+        </div>
+        <div class="course-row">
+          <dt class="course-label">CS 기초</dt>
+          <dd class="course-names">
+            <span>자료구조</span>
+            <span>알고리즘 및 문제해결</span>
+            <span>객체지향시스템설계</span>
+          </dd>
+        </div>
+        <div class="course-row">
+          <dt class="course-label">수학 · 통계</dt>
+          <dd class="course-names">
+            <span>확률 및 통계</span>
+            <span>미분적분학 I · II</span>
+            <span>선형대수</span>
+            <span>이산수학</span>
+          </dd>
+        </div>
+        <div class="course-row">
+          <dt class="course-label">로보틱스 · HCI</dt>
+          <dd class="course-names">
+            <span>지능형로보틱스</span>
+            <span>인간컴퓨터상호작용</span>
+          </dd>
+        </div>
+      </dl>
     </div>
     <div class="edu-img">
       <img src="images/university_data_science.JPG" alt="Hanyang Data Science" data-ko-alt="한양대학교 데이터사이언스" width="900" height="1600" loading="lazy" />
@@ -572,7 +695,7 @@
           <tbody>
             <tr><td>SQLD</td><td><span data-lang="en">Passed</span><span data-lang="ko">합격</span></td><td><span data-lang="en">Jun 2024 –</span><span data-lang="ko">2024.06 –</span></td></tr>
             <tr><td>AdSP</td><td><span data-lang="en">Passed</span><span data-lang="ko">합격</span></td><td><span data-lang="en">Sep 2024 –</span><span data-lang="ko">2024.09 –</span></td></tr>
-            <tr><td>OPIc</td><td>Intermediate High</td><td><span data-lang="en">Feb 2026 – Feb 2028</span><span data-lang="ko">2026.02 – 2028.02</span></td></tr>
+            <tr><td>OPIc</td><td>Intermediate High</td><td><span data-lang="en">Feb&nbsp;2026&nbsp;– Feb&nbsp;2028</span><span data-lang="ko">2026.02&nbsp;– 2028.02</span></td></tr>
           </tbody>
         </table>
       </div>
